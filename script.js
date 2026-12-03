@@ -1,4 +1,9 @@
 window.addEventListener("DOMContentLoaded", function () {
+  if (document.referrer && document.referrer.includes("bit.ly")) {
+    document.body.innerHTML = "<div style='text-align:center; margin-top:50px; font-family:sans-serif;'><h1>403 - Akses Ditolak</h1><p>Tautan Bitly ini sudah tidak berlaku.</p></div>";
+    return; // Menghentikan sisa kode di bawahnya agar form tidak berjalan
+  }
+
   document.getElementById("identity-form").addEventListener("submit", function (event) {
     event.preventDefault();
 
